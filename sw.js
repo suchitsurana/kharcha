@@ -1,5 +1,5 @@
 /* Opens the app screen even on a weak connection. Expenses and photos are never stored here. */
-const C = 'kharcha-v2', F = ['./', 'style.css', 'app.js', 'config.js', 'anek.woff2', 'anek-ext.woff2', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
+const C = 'kharcha-v3', F = ['./', 'style.css', 'app.js', 'config.js', 'anek.woff2', 'anek-ext.woff2', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('kharcha-') && x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
 addEventListener('fetch', e => {
